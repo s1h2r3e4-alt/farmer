@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriWork Connect</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- User Type Selection -->
+    <div id="userSelect" class="screen active">
+      <h1>AgriWork<br>Connect</h1>
+      <h2>Login as</h2>
+      <button onclick="selectUser('owner')">Owner</button>
+      <button onclick="selectUser('worker')">Worker</button>
+    </div>
+
+    <!-- Owner Login -->
+    <div id="ownerLogin" class="screen">
+      <h1>AgriWork<br>Connect</h1>
+      <h2>Owner Login</h2>
+      <button onclick="goTo('postJob')">LOGIN</button>
+      <p>Don’t have an account?</p>
+    </div>
+
+    <!-- Worker Profile Creation -->
+    <div id="workerProfile" class="screen">
+      <h1>AgriWork<br>Connect</h1>
+      <h2>Create Profile</h2>
+      <input type="text" id="workerName" placeholder="Enter your name" />
+      <input type="text" id="workerLocation" placeholder="Enter your location" />
+      <input type="text" id="workerSkills" placeholder="Enter your skills (e.g. Harvesting, Sowing)" />
+      <button onclick="saveWorkerProfile()">SAVE PROFILE</button>
+    </div>
+
+    <!-- Post Job -->
+    <div id="postJob" class="screen">
+      <h1>AgriWork<br>Connect</h1>
+      <h2>Post a Job</h2>
+      <input type="text" id="task" placeholder="Enter task description" />
+      <input type="text" id="location" placeholder="Enter location" />
+      <select id="duration">
+        <option value="1 day">1 day</option>
+        <option value="2 days">2 days</option>
+        <option value="1 week">1 week</option>
+      </select>
+      <button onclick="goTo('workers')">POST JOB</button>
+    </div>
+
+    <!-- Worker List -->
+    <div id="workers" class="screen">
+      <h1>AgriWork<br>Connect</h1>
+      <h2>Available Workers</h2>
+      <div id="workerList"></div>
+    </div>
+
+    <!-- Confirmation -->
+    <div id="confirmation" class="screen">
+      <h1>AgriWork<br>Connect</h1>
+      <h2>Job Confirmation</h2>
+      <p><b>Task:</b> <span id="confTask"></span></p>
+      <p><b>Location:</b> <span id="confLocation"></span></p>
+      <p><b>Duration:</b> <span id="confDuration"></span></p>
+      <div class="checkmark">✔</div>
+      <p>You have successfully hired <b id="confWorker"></b></p>
+      <button onclick="goTo('userSelect')">DONE</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
